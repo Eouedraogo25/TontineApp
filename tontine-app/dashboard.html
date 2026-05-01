@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TontineApp — Mon Groupe</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-full">
+
+  <nav class="navbar">
+    <div class="nav-brand">🤝 TontineApp</div>
+    <div class="nav-user">
+      <span id="nav-username">...</span>
+      <button class="btn-logout" onclick="deconnexion()">Déconnexion</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+
+    <div class="group-header">
+      <div class="group-info-card">
+        <h2>Mon Groupe</h2>
+        <div class="group-stats">
+          <div class="stat">
+            <span class="stat-value" id="stat-montant">-</span>
+            <span class="stat-label">Cotisation</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-freq">-</span>
+            <span class="stat-label">Fréquence</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-session">-</span>
+            <span class="stat-label">Séance en cours</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-membres">-</span>
+            <span class="stat-label">Membres</span>
+          </div>
+        </div>
+        <div id="group-status-badge" class="status-badge"></div>
+      </div>
+    </div>
+
+    <!-- INVITATION -->
+    <div class="card full-width" style="margin-bottom: 25px;">
+      <h3>🔗 Inviter des amis</h3>
+      <div class="invite-section">
+        <input type="text" id="invite-link" readonly placeholder="Génération du lien..." />
+        <button class="btn-copy" onclick="copierLien()">Copier le lien</button>
+      </div>
+      <p id="copy-message" style="margin-top:10px; color:#2ed573; display:none;">Lien copié !</p>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="card">
+        <h3>📍 Ma Position</h3>
+        <div id="ma-position" class="position-display">-</div>
+        <p id="position-info" class="position-info"></p>
+      </div>
+      <div class="card">
+        <h3>🏆 Bénéficiaire de cette séance</h3>
+        <div id="beneficiaire" class="beneficiaire-display">-</div>
+      </div>
+      <div class="card">
+        <h3>💳 Ma Contribution</h3>
+        <div id="mon-paiement-status" class="paiement-status"></div>
+        <button id="btn-payer" class="btn-primary" onclick="window.location.href='paiement.html'" style="display:none;">
+          💳 Payer ma cotisation
+        </button>
+      </div>
+    </div>
+
+    <div class="card full-width">
+      <h3>👥 Membres du groupe</h3>
+      <div class="table-wrapper">
+        <table class="membres-table">
+          <thead>
+            <tr>
+              <th>Position</th>
+              <th>Membre</th>
+              <th>Statut paiement</th>
+              <th>A reçu</th>
+            </tr>
+          </thead>
+          <tbody id="membres-tbody">
+            <tr><td colspan="4">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card full-width">
+      <h3>📜 Historique des séances</h3>
+      <div id="historique-list" class="historique">
+        <p>Chargement...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>

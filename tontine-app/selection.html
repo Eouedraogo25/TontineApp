@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TontineApp — Choisir une tontine</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="selection-container">
+
+    <div class="selection-header">
+      <h1>🤝 Rejoindre une tontine</h1>
+      <p>Choisissez la formule qui vous convient</p>
+    </div>
+
+    <div id="configs-list" class="configs-grid">
+      <div class="loading">Chargement des formules...</div>
+    </div>
+
+    <div id="selection-message"></div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/selection.js"></script>
+
+</body>
+</html>

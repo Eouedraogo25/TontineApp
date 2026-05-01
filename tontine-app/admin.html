@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TontineApp — Administration</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-full">
+
+  <nav class="navbar">
+    <div class="nav-brand">🤝 TontineApp — Admin</div>
+    <div class="nav-user">
+      <span id="nav-username">...</span>
+      <button class="btn-logout" onclick="deconnexion()">Déconnexion</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+
+    <div class="admin-stats">
+      <div class="admin-stat-card">
+        <div class="admin-stat-value" id="total-users">-</div>
+        <div class="admin-stat-label">Utilisateurs</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-value" id="total-groups">-</div>
+        <div class="admin-stat-label">Groupes</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-value" id="total-active">-</div>
+        <div class="admin-stat-label">Groupes actifs</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-value" id="total-contributions">-</div>
+        <div class="admin-stat-label">Contributions</div>
+      </div>
+    </div>
+
+    <div class="card full-width">
+      <h3>📋 Tous les groupes</h3>
+      <div class="table-wrapper">
+        <table class="membres-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Montant</th>
+              <th>Frequence</th>
+              <th>Membres</th>
+              <th>Seance</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="groups-tbody">
+            <tr><td colspan="6">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card full-width">
+      <h3>👥 Tous les utilisateurs</h3>
+      <div class="table-wrapper">
+        <table class="membres-table">
+          <thead>
+            <tr>
+              <th>Nom utilisateur</th>
+              <th>Role</th>
+              <th>Groupe</th>
+              <th>Inscrit le</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr><td colspan="4">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card full-width">
+      <h3>💰 Toutes les contributions</h3>
+      <div class="table-wrapper">
+        <table class="membres-table">
+          <thead>
+            <tr>
+              <th>Membre</th>
+              <th>Montant</th>
+              <th>Seance</th>
+              <th>Statut</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="contributions-tbody">
+            <tr><td colspan="5">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+</html>

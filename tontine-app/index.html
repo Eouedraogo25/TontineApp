@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TontineApp — Connexion</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="auth-container">
+
+    <div class="auth-header">
+      <h1>🤝 TontineApp</h1>
+      <p>Gérez vos tontines en toute transparence</p>
+    </div>
+
+    <!-- Onglets -->
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('login')">Connexion</button>
+      <button class="tab" onclick="showTab('register')">Inscription</button>
+    </div>
+
+    <!-- Formulaire Connexion -->
+    <div id="login-form">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="votre@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="login-password" placeholder="••••••••" />
+      </div>
+      <button class="btn-primary" onclick="login()">Se connecter</button>
+    </div>
+
+    <!-- Formulaire Inscription -->
+    <div id="register-form" style="display:none;">
+      <div class="form-group">
+        <label>Nom d'utilisateur</label>
+        <input type="text" id="reg-username" placeholder="ex: jean_dupont" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="votre@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="reg-password" placeholder="minimum 6 caractères" />
+      </div>
+      <button class="btn-primary" onclick="register()">Créer mon compte</button>
+    </div>
+
+    <!-- Message d'erreur / succès -->
+    <div id="auth-message"></div>
+
+  </div>
+
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+
+</body>
+</html>

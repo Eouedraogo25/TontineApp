@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TontineApp — Paiement</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-full">
+
+  <nav class="navbar">
+    <div class="nav-brand">🤝 TontineApp</div>
+    <div class="nav-user">
+      <button class="btn-logout" onclick="window.location.href='dashboard.html'">← Retour</button>
+    </div>
+  </nav>
+
+  <div class="paiement-container">
+
+    <div class="paiement-card">
+      <div class="paiement-header">
+        <div class="paiement-logo">💳</div>
+        <h2>Simuler un paiement</h2>
+        <p>Passerelle de test — aucun vrai argent débité</p>
+      </div>
+
+      <div class="paiement-montant" id="paiement-montant">
+        Chargement...
+      </div>
+
+      <div class="paiement-methods">
+        <div class="method-card active" onclick="selectMethod('orange')">
+          <span class="method-icon">🟠</span>
+          <span>Orange Money</span>
+        </div>
+        <div class="method-card" onclick="selectMethod('moov')">
+          <span class="method-icon">🔵</span>
+          <span>Moov Money</span>
+        </div>
+        <div class="method-card" onclick="selectMethod('coris')">
+          <span class="method-icon">🟢</span>
+          <span>Coris Money</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Numéro de téléphone</label>
+        <input type="tel" id="phone-number" placeholder="ex: 70 00 00 00" maxlength="8" />
+      </div>
+
+      <div id="paiement-steps" style="display:none;">
+        <div class="step-indicator">
+          <div class="step active" id="step1">1</div>
+          <div class="step-line"></div>
+          <div class="step" id="step2">2</div>
+          <div class="step-line"></div>
+          <div class="step" id="step3">✓</div>
+        </div>
+        <p id="step-message" class="step-message">Initialisation...</p>
+      </div>
+
+      <button class="btn-primary" id="btn-payer" onclick="lancerPaiement()">
+        Payer maintenant
+      </button>
+
+      <div id="paiement-message"></div>
+
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/paiement.js"></script>
+
+</body>
+</html>
